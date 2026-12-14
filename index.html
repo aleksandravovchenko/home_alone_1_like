@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Alone 1 — Christmas ESL Lesson (A1–A1+)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka (playful headings) & Nunito (clean readable body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            pine: {
+              950: '#071f17',
+              900: '#0c3326',
+              800: '#134937',
+              700: '#1b634b',
+            },
+            crimson: {
+              600: '#c81d25',
+              700: '#9e131a',
+              800: '#780c12',
+            },
+            gold: {
+              300: '#fde047',
+              400: '#facc15',
+              500: '#eab308',
+              600: '#ca8a04',
+            },
+            snow: '#fdfbf7',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: radial-gradient(circle at top, #134937 0%, #071f17 100%);
+      color: #fdfbf7;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Falling Snow Animation */
+    .snow-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -10%;
+      color: rgba(255, 255, 255, 0.75);
+      user-select: none;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10vh) translateX(0) rotate(0deg);
+      }
+      50% {
+        transform: translateY(50vh) translateX(18px) rotate(180deg);
+      }
+      100% {
+        transform: translateY(110vh) translateX(-12px) rotate(360deg);
+      }
+    }
+
+    /* Twinkling Christmas Lights */
+    .light-bulb {
+      width: 14px;
+      height: 20px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      display: inline-block;
+      animation: twinkle 1.6s infinite alternate;
+    }
+    .light-bulb:nth-child(odd) {
+      animation-delay: 0.8s;
+    }
+    @keyframes twinkle {
+      0% { opacity: 0.45; transform: scale(0.92); filter: brightness(0.8); }
+      100% { opacity: 1; transform: scale(1.08); filter: brightness(1.3); }
+    }
+
+    /* Candy Cane Stripe Border */
+    .candy-border {
+      background: repeating-linear-gradient(
+        45deg,
+        #c81d25,
+        #c81d25 12px,
+        #fdfbf7 12px,
+        #fdfbf7 24px
+      );
+    }
+
+    /* Card Flip / Pop Animations */
+    .pop-in {
+      animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.93) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Confetti burst */
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      z-index: 9999;
+      pointer-events: none;
+      animation: confettiDrop 1.4s ease-out forwards;
+    }
+
+    @keyframes confettiDrop {
+      0% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+      100% { opacity: 0; transform: translateY(140px) rotate(540deg) scale(0.5); }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #071f17;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1b634b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #eab308;
+    }
+  </style>
+</head>
+<body class="relative antialiased selection:bg-gold-400 selection:text-pine-950">
+
+  <!-- Background Falling Snow -->
+  <div id="snow-layer" class="snow-container" aria-hidden="true"></div>
+
+  <!-- Toast Notification Banner (Replaces alert) -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300">
+    <div class="bg-pine-900 border-2 border-gold-400 text-snow px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 max-w-sm">
+      <span id="toast-icon" class="text-2xl">🎄</span>
+      <p id="toast-msg" class="font-bold text-sm sm:text-base"></p>
+    </div>
+  </div>
+
+  <!-- Teacher Notes & Answer Key Slide-Over Drawer -->
+  <div id="teacher-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleTeacherDrawer()" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+    <aside class="relative ml-auto w-full max-w-lg h-full bg-pine-950 border-l-4 border-gold-400 p-6 overflow-y-auto shadow-2xl flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between border-b border-pine-700 pb-4 mb-5">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">🧑‍🏫</span>
+            <h2 class="text-2xl font-bold text-gold-400">Teacher Notes & Answer Key</h2>
+          </div>
+          <button onclick="toggleTeacherDrawer()" class="bg-crimson-600 hover:bg-crimson-700 text-white px-3 py-1.5 rounded-xl font-bold text-sm transition">
+            Close ✕
+          </button>
+        </div>
+
+        <div id="teacher-notes-content" class="space-y-4 text-sm sm:text-base text-snow/95">
+          <!-- Populated dynamically per active stage -->
+        </div>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-pine-700 text-xs text-snow/70 flex justify-between items-center">
+        <span>Level: A1–A1+ Kids (Ages 8–12)</span>
+        <span>Timing: ~50–60 mins</span>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Main App Shell -->
+  <div class="relative z-10 max-w-6xl mx-auto px-3 sm:px-6 pb-16">
+
+    <!-- Twinkling Christmas Lights String -->
+    <div class="flex justify-around items-center py-2 overflow-hidden" aria-hidden="true">
+      <span class="light-bulb bg-crimson-600 shadow-[0_0_12px_#c81d25]"></span>
+      <span class="light-bulb bg-gold-400 shadow-[0_0_12px_#facc15]"></span>
+      <span class="light-bulb bg-emerald-400 shadow-[0_0_12px_#34d399]"></span>
+      <span class="light-bulb bg-sky-400 shadow-[0_0_12px_#38bdf8]"></span>
+      <span class="light-bulb bg-crimson-600 shadow-[0_0_12px_#c81d25]"></span>
+      <span class="light-bulb bg-gold-400 shadow-[0_0_12px_#facc15]"></span>
+      <span class="light-bulb bg-emerald-400 shadow-[0_0_12px_#34d399]"></span>
+      <span class="light-bulb bg-sky-400 shadow-[0_0_12px_#38bdf8]"></span>
+      <span class="light-bulb bg-crimson-600 shadow-[0_0_12px_#c81d25]"></span>
+      <span class="light-bulb bg-gold-400 shadow-[0_0_12px_#facc15]"></span>
+      <span class="light-bulb bg-emerald-400 shadow-[0_0_12px_#34d399]"></span>
+      <span class="light-bulb bg-sky-400 shadow-[0_0_12px_#38bdf8]"></span>
+    </div>
+
+    <!-- Top Header Banner -->
+    <header class="bg-gradient-to-r from-crimson-700 via-crimson-600 to-crimson-700 rounded-3xl p-4 sm:p-6 shadow-2xl border-4 border-gold-400 mb-5">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <!-- Title & Badge -->
+        <div class="flex items-center gap-4 text-center md:text-left">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-snow text-pine-950 flex flex-col items-center justify-center shadow-lg border-2 border-gold-400 shrink-0">
+            <span class="text-3xl sm:text-4xl leading-none">😱</span>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-crimson-700 mt-1">Kevin!</span>
+          </div>
+          <div>
+            <div class="inline-flex items-center gap-2 bg-pine-950/80 text-gold-300 text-xs font-extrabold px-3 py-1 rounded-full mb-1">
+              <span>🎄 CHRISTMAS MOVIE SPECIAL</span>
+              <span>•</span>
+              <span>LEVEL A1–A1+</span>
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-bold text-white drop-shadow">
+              HOME ALONE 1: Christmas Adventure
+            </h1>
+            <p class="text-snow/90 text-xs sm:text-sm font-semibold">
+              Interactive ESL Lesson: Vocabulary, Movie Talk &amp; <span class="underline decoration-gold-400">like / don't like</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Score Counter & Teacher Button -->
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <div class="bg-pine-950/90 border-2 border-gold-400 rounded-2xl px-4 py-2 flex items-center gap-3 shadow-inner">
+            <div class="text-center">
+              <span class="block text-[10px] uppercase tracking-wider text-gold-300 font-bold">Stars &amp; Traps</span>
+              <div class="flex items-center gap-1.5 text-xl sm:text-2xl font-display font-bold text-gold-400">
+                <span>⭐</span>
+                <span id="star-score">0</span>
+              </div>
+            </div>
+            <button onclick="addStar(1, 'Bonus Star from Teacher! 🌟')" title="Award Bonus Star" class="bg-gold-400 hover:bg-gold-300 text-pine-950 font-extrabold text-xs px-2.5 py-1.5 rounded-xl shadow active:scale-95 transition">
+              +1 ⭐
+            </button>
+          </div>
+
+          <button onclick="toggleTeacherDrawer()" class="bg-pine-900 hover:bg-pine-800 border-2 border-snow/40 text-snow font-bold text-xs sm:text-sm px-4 py-3 rounded-2xl shadow-lg flex items-center gap-2 transition active:scale-95">
+            <span>🧑‍🏫</span>
+            <span>Teacher Notes</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 8-Stage Stepper Navigation -->
+    <nav aria-label="Lesson Stages" class="mb-6">
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
+        <button onclick="goToStage(1)" id="nav-btn-1" class="stage-tab p-2.5 rounded-2xl border-2 text-left transition flex flex-col justify-between shadow-md">
+          <span class="text-[11px] font-extrabold uppercase opacity-80">Stage 1</span>
+          <span class="font-display font-bold text-sm leading-tight">🔥 Warm-up</span>
+        </button>
+        <button onclick="goToStage(2)" id="nav-btn-2" class="stage-tab p-2.5 rounded-2xl border-2 text-left transition flex flex-col justify-between shadow-md">
+          <span class="text-[11px] font-extrabold uppercase opacity-80">Stage 2</span>
+          <span class="font-display font-bold text-sm leading-tight">🏠 Lead-in</span>
+        </button>
+        <button onclick="goToStage(3)" id="nav-btn-3" class="stage-tab p-2.5 rounded-2xl border-2 text-left transition flex flex-col justify-between shadow-md">
+          <span class="text-[11px] font-extrabold uppercase opacity-80">Stage 3</span>
+          <span class="font-display font-bold text-sm leading-tight">📚 Vocabulary</span>
+        </button>
+        <button onclick="goToStage(4)" id="nav-btn-4" class="stage-tab p-2.5 rounded-2xl border-2 text-left transition flex flex-col justify-between shadow-md">
+          <span class="text-[11px] font-extrabold uppercase opacity-80">Stage 4</span>
+          <span class="font-display font-bold text-sm leading-tight">🎬 Movie Pt. 1</span>
+        </button>
+        <button onclick="goToStage(5)" id="nav-btn-5" class="stage-tab p-2.5 rounded-2xl border-2 text-left transition flex flex-col justify-between shadow-md">
+          <span class="text-[11px] font-extrabold uppercase opacity-80">Stage 5</span>
+          <span class="font-display font-bold text-sm leading-tight">🧩 Grammar</span>
+        </button>
+        <button onclick="goToStage(6)" id="nav-btn-6" class="stage-tab p-2.5 rounded-2xl border-2 text-left transition flex flex-col justify-between shadow-md">
+          <span class="text-[11px] font-extrabold uppercase opacity-80">Stage 6</span>
+          <span class="font-display font-bold text-sm leading-tight">🕷️ Movie Pt. 2</span>
+        </button>
+        <button onclick="goToStage(7)" id="nav-btn-7" class="stage-tab p-2.5 rounded-2xl border-2 text-left transition flex flex-col justify-between shadow-md">
+          <span class="text-[11px] font-extrabold uppercase opacity-80">Stage 7</span>
+          <span class="font-display font-bold text-sm leading-tight">🎄 Wrap-up</span>
+        </button>
+        <button onclick="goToStage(8)" id="nav-btn-8" class="stage-tab p-2.5 rounded-2xl border-2 text-left transition flex flex-col justify-between shadow-md">
+          <span class="text-[11px] font-extrabold uppercase opacity-80">Stage 8</span>
+          <span class="font-display font-bold text-sm leading-tight">🎁 Homework</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Stage Container -->
+    <main id="stage-container" class="bg-snow text-pine-950 rounded-3xl shadow-2xl border-4 border-gold-400 p-5 sm:p-8 min-h-[540px]">
+
+      <!-- ==================== STAGE 1: WARM-UP ==================== -->
+      <section id="stage-1" class="stage-section pop-in space-y-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-pine-900/15 pb-4">
+          <div>
+            <span class="bg-crimson-600 text-white text-xs font-extrabold px-3 py-1 rounded-full uppercase">Stage 1 • 5 mins</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-pine-900 mt-1">🔥 Warm-up: Kevin's Christmas Energy Check!</h2>
+          </div>
+          <span class="text-3xl">🎅🎄🍕</span>
+        </div>
+
+        <!-- Activity 1A: Mood Check -->
+        <div class="bg-pine-900/5 rounded-3xl p-5 sm:p-6 border-2 border-pine-900/15">
+          <h3 class="text-xl font-bold text-crimson-700 mb-2">1. How do you feel today? Click your character!</h3>
+          <p class="text-sm sm:text-base text-pine-900/80 mb-4">Say: <em>"Today I feel ________!"</em></p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="mood-cards">
+            <button onclick="selectMood(this, 'Excited like Kevin seeing cheese pizza! 🍕')" class="mood-btn bg-white hover:bg-gold-300/30 border-2 border-pine-800/20 rounded-2xl p-4 text-center shadow transition transform hover:-translate-y-1">
+              <div class="text-5xl mb-2">🤩</div>
+              <div class="font-display font-bold text-lg text-pine-900">Super Excited!</div>
+              <div class="text-xs text-pine-700 mt-1">Like Kevin seeing pizza!</div>
+            </button>
+
+            <button onclick="selectMood(this, 'Ready to build traps like a super genius! 🛠️')" class="mood-btn bg-white hover:bg-gold-300/30 border-2 border-pine-800/20 rounded-2xl p-4 text-center shadow transition transform hover:-translate-y-1">
+              <div class="text-5xl mb-2">😎</div>
+              <div class="font-display font-bold text-lg text-pine-900">Brave &amp; Ready!</div>
+              <div class="text-xs text-pine-700 mt-1">Ready to stop the burglars!</div>
+            </button>
+
+            <button onclick="selectMood(this, 'A little sleepy like Uncle Frank! 😴')" class="mood-btn bg-white hover:bg-gold-300/30 border-2 border-pine-800/20 rounded-2xl p-4 text-center shadow transition transform hover:-translate-y-1">
+              <div class="text-5xl mb-2">😴</div>
+              <div class="font-display font-bold text-lg text-pine-900">A Little Sleepy</div>
+              <div class="text-xs text-pine-700 mt-1">Need Christmas cocoa!</div>
+            </button>
+
+            <button onclick="selectMood(this, 'Surprised like Kevin with aftershave! 😱')" class="mood-btn bg-white hover:bg-gold-300/30 border-2 border-pine-800/20 rounded-2xl p-4 text-center shadow transition transform hover:-translate-y-1">
+              <div class="text-5xl mb-2">😱</div>
+              <div class="font-display font-bold text-lg text-pine-900">Silly &amp; Funny!</div>
+              <div class="text-xs text-pine-700 mt-1">AAAAAHHHH!</div>
+            </button>
+          </div>
+
+          <div id="mood-response" class="hidden mt-4 bg-pine-900 text-snow rounded-2xl p-4 flex items-center justify-between">
+            <span id="mood-response-text" class="font-bold text-base sm:text-lg text-gold-300"></span>
+            <span class="text-2xl">✨</span>
+          </div>
+        </div>
+
+        <!-- Activity 1B: Mystery Christmas Ornaments -->
+        <div class="bg-crimson-700/5 rounded-3xl p-5 sm:p-6 border-2 border-crimson-700/20">
+          <h3 class="text-xl font-bold text-pine-900 mb-2">2. Pop the Mystery Christmas Ornaments! 🎄</h3>
+          <p class="text-sm sm:text-base text-pine-900/80 mb-4">Click each ornament to reveal a Christmas warm-up question and answer in a full sentence!</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div onclick="revealOrnament(1)" id="ornament-1" class="cursor-pointer bg-gradient-to-br from-crimson-600 to-crimson-800 text-white rounded-2xl p-5 shadow-lg border-2 border-gold-400 flex items-center gap-4 hover:scale-[1.02] transition">
+              <span class="text-4xl">🔴</span>
+              <div>
+                <div class="text-xs uppercase tracking-wider text-gold-300 font-extrabold">Ornament #1</div>
+                <div id="ornament-text-1" class="font-display font-bold text-lg">Click to open!</div>
+              </div>
+            </div>
+
+            <div onclick="revealOrnament(2)" id="ornament-2" class="cursor-pointer bg-gradient-to-br from-pine-800 to-pine-950 text-white rounded-2xl p-5 shadow-lg border-2 border-gold-400 flex items-center gap-4 hover:scale-[1.02] transition">
+              <span class="text-4xl">🟢</span>
+              <div>
+                <div class="text-xs uppercase tracking-wider text-gold-300 font-extrabold">Ornament #2</div>
+                <div id="ornament-text-2" class="font-display font-bold text-lg">Click to open!</div>
+              </div>
+            </div>
+
+            <div onclick="revealOrnament(3)" id="ornament-3" class="cursor-pointer bg-gradient-to-br from-amber-500 to-yellow-600 text-pine-950 rounded-2xl p-5 shadow-lg border-2 border-white flex items-center gap-4 hover:scale-[1.02] transition">
+              <span class="text-4xl">🟡</span>
+              <div>
+                <div class="text-xs uppercase tracking-wider text-crimson-800 font-extrabold">Ornament #3</div>
+                <div id="ornament-text-3" class="font-display font-bold text-lg">Click to open!</div>
+              </div>
+            </div>
+
+            <div onclick="revealOrnament(4)" id="ornament-4" class="cursor-pointer bg-gradient-to-br from-sky-600 to-blue-800 text-white rounded-2xl p-5 shadow-lg border-2 border-gold-400 flex items-center gap-4 hover:scale-[1.02] transition">
+              <span class="text-4xl">🔵</span>
+              <div>
+                <div class="text-xs uppercase tracking-wider text-gold-300 font-extrabold">Ornament #4</div>
+                <div id="ornament-text-4" class="font-display font-bold text-lg">Click to open!</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== STAGE 2: LEAD-IN ==================== -->
+      <section id="stage-2" class="stage-section hidden pop-in space-y-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-pine-900/15 pb-4">
+          <div>
+            <span class="bg-crimson-600 text-white text-xs font-extrabold px-3 py-1 rounded-full uppercase">Stage 2 • 5 mins</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-pine-900 mt-1">🏠 Lead-in: Who is Home Alone?</h2>
+          </div>
+          <span class="text-3xl">✈️🏡😱</span>
+        </div>
+
+        <!-- Visual Story Poster -->
+        <div class="bg-gradient-to-r from-pine-900 to-pine-800 text-snow rounded-3xl p-6 shadow-xl border-2 border-gold-400 grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+          <div class="bg-snow text-pine-950 rounded-2xl p-5 text-center shadow-md">
+            <div class="text-6xl mb-2">👦🏼🧣</div>
+            <h3 class="font-display font-bold text-xl text-crimson-700">Meet Kevin!</h3>
+            <p class="text-sm font-semibold mt-1">He is 8 years old. He has a VERY big, noisy family.</p>
+          </div>
+          <div class="bg-snow text-pine-950 rounded-2xl p-5 text-center shadow-md">
+            <div class="text-6xl mb-2">✈️🇫🇷</div>
+            <h3 class="font-display font-bold text-xl text-pine-800">Oh no! The Trip!</h3>
+            <p class="text-sm font-semibold mt-1">His family flies to Paris for Christmas... and forgets Kevin!</p>
+          </div>
+          <div class="bg-snow text-pine-950 rounded-2xl p-5 text-center shadow-md">
+            <div class="text-6xl mb-2">🏠🔑</div>
+            <h3 class="font-display font-bold text-xl text-amber-600">Home Alone!</h3>
+            <p class="text-sm font-semibold mt-1">No mom, no dad, no brothers! What happens next?</p>
+          </div>
+        </div>
+
+        <!-- Prediction Cards -->
+        <div>
+          <h3 class="text-xl font-bold text-pine-900 mb-2">🤔 Imagine YOU are Home Alone! Click the cards to see what kids do:</h3>
+          <p class="text-sm text-pine-800 mb-4">Discuss: <em>"Is this a good idea or a crazy idea?"</em></p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div onclick="flipLeadCard(this)" class="cursor-pointer bg-white border-2 border-pine-800/20 hover:border-crimson-600 rounded-2xl p-5 text-center shadow-md transition">
+              <div class="text-4xl mb-2">🍕🍨</div>
+              <div class="font-display font-bold text-lg text-pine-900">Idea #1</div>
+              <p class="lead-secret hidden mt-2 text-sm font-bold text-crimson-700 bg-crimson-50 p-2 rounded-xl">Eat a whole cheese pizza and giant ice cream!</p>
+              <span class="lead-hint text-xs text-pine-600 underline mt-2 inline-block">Tap to reveal</span>
+            </div>
+
+            <div onclick="flipLeadCard(this)" class="cursor-pointer bg-white border-2 border-pine-800/20 hover:border-crimson-600 rounded-2xl p-5 text-center shadow-md transition">
+              <div class="text-4xl mb-2">🛏️🤸</div>
+              <div class="font-display font-bold text-lg text-pine-900">Idea #2</div>
+              <p class="lead-secret hidden mt-2 text-sm font-bold text-pine-800 bg-emerald-50 p-2 rounded-xl">Jump on Mom and Dad's big bed!</p>
+              <span class="lead-hint text-xs text-pine-600 underline mt-2 inline-block">Tap to reveal</span>
+            </div>
+
+            <div onclick="flipLeadCard(this)" class="cursor-pointer bg-white border-2 border-pine-800/20 hover:border-crimson-600 rounded-2xl p-5 text-center shadow-md transition">
+              <div class="text-4xl mb-2">📺🍿</div>
+              <div class="font-display font-bold text-lg text-pine-900">Idea #3</div>
+              <p class="lead-secret hidden mt-2 text-sm font-bold text-amber-700 bg-amber-50 p-2 rounded-xl">Watch scary gangster movies at night!</p>
+              <span class="lead-hint text-xs text-pine-600 underline mt-2 inline-block">Tap to reveal</span>
+            </div>
+
+            <div onclick="flipLeadCard(this)" class="cursor-pointer bg-white border-2 border-pine-800/20 hover:border-crimson-600 rounded-2xl p-5 text-center shadow-md transition">
+              <div class="text-4xl mb-2">🪣💥</div>
+              <div class="font-display font-bold text-lg text-pine-900">Idea #4</div>
+              <p class="lead-secret hidden mt-2 text-sm font-bold text-sky-700 bg-sky-50 p-2 rounded-xl">Protect the house from two silly burglars!</p>
+              <span class="lead-hint text-xs text-pine-600 underline mt-2 inline-block">Tap to reveal</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== STAGE 3: VOCABULARY ==================== -->
+      <section id="stage-3" class="stage-section hidden pop-in space-y-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-pine-900/15 pb-4">
+          <div>
+            <span class="bg-crimson-600 text-white text-xs font-extrabold px-3 py-1 rounded-full uppercase">Stage 3 • 12 mins</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-pine-900 mt-1">📚 Vocabulary in Context &amp; Practice</h2>
+          </div>
+          <span class="text-3xl">🔊📖🪣</span>
+        </div>
+
+        <!-- 3A: Vocabulary in Context Story -->
+        <div class="bg-amber-50 border-2 border-amber-300 rounded-3xl p-5 sm:p-6 shadow-sm">
+          <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+            <h3 class="text-xl font-bold text-pine-900">📖 Step 1: Read Kevin's Story (Click bold words to listen 🔊)</h3>
+            <button onclick="speakText('Kevin sleeps in the attic. In the morning, he is alone in the big house! There is a pretty Christmas tree in the living room. Kevin eats hot cheese pizza. Suddenly, two bad burglars look in the window! Kevin does not scream. He makes a clever trap with a heavy paint can!')" class="bg-pine-800 hover:bg-pine-700 text-white text-xs font-bold px-3 py-2 rounded-xl flex items-center gap-1.5 shadow">
+              <span>🔊</span> Read Whole Story
+            </button>
+          </div>
+          <p class="text-base sm:text-lg leading-relaxed text-pine-950 bg-white p-4 rounded-2xl border border-amber-200">
+            Kevin sleeps in the <button onclick="inspectVocab('attic')" class="font-extrabold text-crimson-700 underline decoration-2 hover:bg-gold-300/40 px-1 rounded">attic</button>. In the morning, he is <button onclick="inspectVocab('alone')" class="font-extrabold text-crimson-700 underline decoration-2 hover:bg-gold-300/40 px-1 rounded">alone</button> in the big house! There is a pretty <button onclick="inspectVocab('Christmas tree')" class="font-extrabold text-pine-800 underline decoration-2 hover:bg-gold-300/40 px-1 rounded">Christmas tree</button> in the living room. Kevin eats hot cheese <button onclick="inspectVocab('pizza')" class="font-extrabold text-amber-700 underline decoration-2 hover:bg-gold-300/40 px-1 rounded">pizza</button>. Suddenly, two bad <button onclick="inspectVocab('burglar')" class="font-extrabold text-crimson-700 underline decoration-2 hover:bg-gold-300/40 px-1 rounded">burglars</button> look in the window! Kevin does not <button onclick="inspectVocab('scream')" class="font-extrabold text-sky-700 underline decoration-2 hover:bg-gold-300/40 px-1 rounded">scream</button>. He makes a clever <button onclick="inspectVocab('trap')" class="font-extrabold text-pine-800 underline decoration-2 hover:bg-gold-300/40 px-1 rounded">trap</button> with a heavy <button onclick="inspectVocab('paint can')" class="font-extrabold text-amber-700 underline decoration-2 hover:bg-gold-300/40 px-1 rounded">paint can</button>!
+          </p>
+
+          <!-- Interactive Flashcard Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4" id="vocab-cards-grid">
+            <!-- Generated by JS -->
+          </div>
+        </div>
+
+        <!-- 3B: Controlled Practice (Match Word to Definition/Clue) -->
+        <div class="bg-white border-2 border-pine-900/15 rounded-3xl p-5 sm:p-6 shadow-sm">
+          <h3 class="text-xl font-bold text-pine-900 mb-1">🎯 Step 2: Controlled Practice — Fill in the Missing Word!</h3>
+          <p class="text-sm text-pine-700 mb-4">Click a word from the Word Bank, then click the blank box in the sentence.</p>
+
+          <!-- Word Bank -->
+          <div id="vocab-word-bank" class="flex flex-wrap gap-2 mb-5 p-3 bg-pine-900/5 rounded-2xl border border-pine-900/10">
+            <!-- Populated by JS -->
+          </div>
+
+          <div id="vocab-controlled-list" class="space-y-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- 3C: Semi-Controlled Practice -->
+        <div class="bg-pine-900/5 border-2 border-pine-900/15 rounded-3xl p-5 sm:p-6">
+          <h3 class="text-xl font-bold text-pine-900 mb-1">✍️ Step 3: Semi-Controlled Practice — Finish Kevin's Sentences!</h3>
+          <p class="text-sm text-pine-700 mb-4">Read the start of each sentence and say or type your own ending using our new words.</p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-white p-4 rounded-2xl border border-pine-800/20 shadow-sm">
+              <p class="font-bold text-pine-900 mb-2">1. Kevin is <span class="text-crimson-600">alone</span> because...</p>
+              <input type="text" placeholder="Type or say: his family is in Paris!" class="w-full px-3 py-2 rounded-xl border border-pine-300 text-sm focus:outline-none focus:border-crimson-600" />
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-pine-800/20 shadow-sm">
+              <p class="font-bold text-pine-900 mb-2">2. Under the <span class="text-pine-700">Christmas tree</span>, there are...</p>
+              <input type="text" placeholder="Type or say: big red presents!" class="w-full px-3 py-2 rounded-xl border border-pine-300 text-sm focus:outline-none focus:border-crimson-600" />
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-pine-800/20 shadow-sm">
+              <p class="font-bold text-pine-900 mb-2">3. When the <span class="text-crimson-600">burglars</span> open the door, they...</p>
+              <input type="text" placeholder="Type or say: scream and fall down!" class="w-full px-3 py-2 rounded-xl border border-pine-300 text-sm focus:outline-none focus:border-crimson-600" />
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-pine-800/20 shadow-sm">
+              <p class="font-bold text-pine-900 mb-2">4. Kevin eats <span class="text-amber-600">pizza</span> and puts a <span class="text-pine-700">trap</span>...</p>
+              <input type="text" placeholder="Type or say: on the stairs!" class="w-full px-3 py-2 rounded-xl border border-pine-300 text-sm focus:outline-none focus:border-crimson-600" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D: Freer Practice -->
+        <div class="bg-gradient-to-r from-crimson-700 to-crimson-600 text-white rounded-3xl p-5 sm:p-6 shadow-lg border-2 border-gold-400">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="bg-gold-400 text-pine-950 text-xs font-extrabold px-2.5 py-1 rounded-full uppercase">Freer Speaking Challenge</span>
+              <h3 class="text-xl sm:text-2xl font-bold mt-1">🛠️ Step 4: Design Your Own Funny Trap!</h3>
+              <p class="text-sm text-snow/90 mt-1">Roll the Trap Idea Dice and describe your trap using at least <strong>3 new words</strong>!</p>
+            </div>
+            <button onclick="rollTrapIdea()" class="bg-gold-400 hover:bg-gold-300 text-pine-950 font-display font-bold px-5 py-3 rounded-2xl shadow-lg active:scale-95 transition shrink-0">
+              🎲 Roll Trap Idea
+            </button>
+          </div>
+          <div id="trap-idea-box" class="mt-4 bg-pine-950/70 border border-gold-400/50 rounded-2xl p-4 text-gold-300 font-bold text-base">
+            💡 Example: "My trap is in the attic! There is a giant pizza box and a blue paint can. When the burglar walks in, he screams!"
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== STAGE 4: MOVIE DISCUSSION PART 1 ==================== -->
+      <section id="stage-4" class="stage-section hidden pop-in space-y-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-pine-900/15 pb-4">
+          <div>
+            <span class="bg-crimson-600 text-white text-xs font-extrabold px-3 py-1 rounded-full uppercase">Stage 4 • 8 mins</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-pine-900 mt-1">🎬 Movie Discussion — Part 1: Freedom!</h2>
+          </div>
+          <span class="text-3xl">🍕📺🛏️</span>
+        </div>
+
+        <!-- Best Moments Cards -->
+        <div>
+          <h3 class="text-xl font-bold text-pine-900 mb-3">🌟 Best Moments from the First Half</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- Moment 1 -->
+            <div class="bg-white border-2 border-pine-800/20 rounded-3xl p-5 shadow-md flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="bg-crimson-100 text-crimson-700 font-extrabold text-xs px-3 py-1 rounded-full">Scene 1</span>
+                  <span class="text-3xl">✨👦🏼</span>
+                </div>
+                <h4 class="font-display font-bold text-xl text-pine-900 mb-2">"I Made My Family Disappear!"</h4>
+                <p class="text-sm text-pine-800 mb-4">Kevin argues with his brother Buzz over cheese pizza. He sleeps in the attic and wakes up to an empty, quiet house!</p>
+              </div>
+              <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-xs sm:text-sm font-bold text-pine-900">
+                💬 Ask: How does Kevin feel at first? Happy or sad?
+              </div>
+            </div>
+
+            <!-- Moment 2 -->
+            <div class="bg-white border-2 border-pine-800/20 rounded-3xl p-5 shadow-md flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="bg-emerald-100 text-pine-800 font-extrabold text-xs px-3 py-1 rounded-full">Scene 2</span>
+                  <span class="text-3xl">🍨🛏️</span>
+                </div>
+                <h4 class="font-display font-bold text-xl text-pine-900 mb-2">No Rules! Ice Cream &amp; Jumping</h4>
+                <p class="text-sm text-pine-800 mb-4">Kevin jumps on the big bed, eats a huge bowl of ice cream, and watches a movie with popcorn!</p>
+              </div>
+              <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 text-xs sm:text-sm font-bold text-pine-900">
+                💬 Ask: What is your favorite ice cream flavor?
+              </div>
+            </div>
+
+            <!-- Moment 3 -->
+            <div class="bg-white border-2 border-pine-800/20 rounded-3xl p-5 shadow-md flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="bg-sky-100 text-sky-800 font-extrabold text-xs px-3 py-1 rounded-full">Scene 3</span>
+                  <span class="text-3xl">🍕😱</span>
+                </div>
+                <h4 class="font-display font-bold text-xl text-pine-900 mb-2">Tricking the Pizza Guy</h4>
+                <p class="text-sm text-pine-800 mb-4">Kevin orders a cheese pizza and uses the loud TV movie to scare the delivery driver: <em>"Keep the change!"</em></p>
+              </div>
+              <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3 text-xs sm:text-sm font-bold text-pine-900">
+                💬 Ask: Is Kevin a clever kid? Why?
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Task: True or False Detective -->
+        <div class="bg-pine-900/5 border-2 border-pine-900/15 rounded-3xl p-5 sm:p-6">
+          <h3 class="text-xl font-bold text-crimson-700 mb-3">🕵️ Task: True or False Movie Detective!</h3>
+          <div class="space-y-3" id="pt1-tf-list">
+            <!-- Generated by JS -->
+          </div>
+        </div>
+
+        <!-- Interactive Task: Kevin's No-Rules Checklist -->
+        <div class="bg-white border-2 border-gold-500 rounded-3xl p-5 sm:p-6 shadow-sm">
+          <h3 class="text-xl font-bold text-pine-900 mb-1">✅ Task: Your "No-Rules" Checklist!</h3>
+          <p class="text-sm text-pine-700 mb-4">Click the <strong>3 things</strong> you would do first if you were home alone, then tell your teacher why!</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+            <button onclick="toggleChecklist(this)" class="check-item text-left p-3.5 rounded-2xl border-2 border-pine-200 hover:border-pine-600 font-bold text-sm flex items-center gap-3 transition">
+              <span class="text-2xl">🍕</span> Eat pizza for breakfast
+            </button>
+            <button onclick="toggleChecklist(this)" class="check-item text-left p-3.5 rounded-2xl border-2 border-pine-200 hover:border-pine-600 font-bold text-sm flex items-center gap-3 transition">
+              <span class="text-2xl">🎮</span> Play video games all day
+            </button>
+            <button onclick="toggleChecklist(this)" class="check-item text-left p-3.5 rounded-2xl border-2 border-pine-200 hover:border-pine-600 font-bold text-sm flex items-center gap-3 transition">
+              <span class="text-2xl">🛏️</span> Jump on the sofa &amp; bed
+            </button>
+            <button onclick="toggleChecklist(this)" class="check-item text-left p-3.5 rounded-2xl border-2 border-pine-200 hover:border-pine-600 font-bold text-sm flex items-center gap-3 transition">
+              <span class="text-2xl">🎄</span> Put 100 lights on the tree
+            </button>
+            <button onclick="toggleChecklist(this)" class="check-item text-left p-3.5 rounded-2xl border-2 border-pine-200 hover:border-pine-600 font-bold text-sm flex items-center gap-3 transition">
+              <span class="text-2xl">🎶</span> Sing &amp; dance loudly
+            </button>
+            <button onclick="toggleChecklist(this)" class="check-item text-left p-3.5 rounded-2xl border-2 border-pine-200 hover:border-pine-600 font-bold text-sm flex items-center gap-3 transition">
+              <span class="text-2xl">🛒</span> Go shopping alone
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== STAGE 5: GRAMMAR ==================== -->
+      <section id="stage-5" class="stage-section hidden pop-in space-y-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-pine-900/15 pb-4">
+          <div>
+            <span class="bg-crimson-600 text-white text-xs font-extrabold px-3 py-1 rounded-full uppercase">Stage 5 • 12 mins</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-pine-900 mt-1">🧩 Grammar: <span class="text-crimson-600">like</span> / <span class="text-pine-700">don't like</span></h2>
+          </div>
+          <span class="text-3xl">👍👎🎄</span>
+        </div>
+
+        <!-- 5A: Crystal-Clear Grammar Board -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <!-- Positive -->
+          <div class="bg-emerald-50 border-2 border-emerald-400 rounded-3xl p-5 shadow-sm">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="bg-emerald-600 text-white font-extrabold px-3 py-1 rounded-full text-sm">+ YES!</span>
+              <h3 class="font-display font-bold text-xl text-pine-900">Affirmative</h3>
+            </div>
+            <div class="space-y-3 text-sm sm:text-base">
+              <div class="bg-white p-3 rounded-2xl border border-emerald-200">
+                <div class="font-extrabold text-pine-800">I / You / We / They + <span class="text-emerald-600 underline">like</span></div>
+                <p class="text-pine-900 mt-1">🍕 <em>I <strong>like</strong> cheese pizza.</em></p>
+              </div>
+              <div class="bg-white p-3 rounded-2xl border border-emerald-200">
+                <div class="font-extrabold text-crimson-700">He / She / It + <span class="text-crimson-600 underline">likes</span> (+S!)</div>
+                <p class="text-pine-900 mt-1">👦🏼 <em>Kevin <strong>likes</strong> ice cream.</em></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Negative -->
+          <div class="bg-crimson-50 border-2 border-crimson-400 rounded-3xl p-5 shadow-sm">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="bg-crimson-600 text-white font-extrabold px-3 py-1 rounded-full text-sm">- NO!</span>
+              <h3 class="font-display font-bold text-xl text-pine-900">Negative</h3>
+            </div>
+            <div class="space-y-3 text-sm sm:text-base">
+              <div class="bg-white p-3 rounded-2xl border border-crimson-200">
+                <div class="font-extrabold text-pine-800">I / You / We / They + <span class="text-crimson-600 underline">don't like</span></div>
+                <p class="text-pine-900 mt-1">🕷️ <em>I <strong>don't like</strong> big spiders.</em></p>
+              </div>
+              <div class="bg-white p-3 rounded-2xl border border-crimson-200">
+                <div class="font-extrabold text-crimson-700">He / She / It + <span class="text-crimson-600 underline">doesn't like</span></div>
+                <p class="text-pine-900 mt-1">🦹 <em>Marv <strong>doesn't like</strong> traps!</em></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Questions -->
+          <div class="bg-amber-50 border-2 border-amber-400 rounded-3xl p-5 shadow-sm">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="bg-amber-500 text-pine-950 font-extrabold px-3 py-1 rounded-full text-sm">? ASK</span>
+              <h3 class="font-display font-bold text-xl text-pine-900">Questions</h3>
+            </div>
+            <div class="space-y-3 text-sm sm:text-base">
+              <div class="bg-white p-3 rounded-2xl border border-amber-200">
+                <div class="font-extrabold text-pine-800"><span class="text-amber-600">Do</span> you like Christmas?</div>
+                <p class="text-pine-900 mt-1">✅ <em>Yes, I do.</em> / ❌ <em>No, I don't.</em></p>
+              </div>
+              <div class="bg-white p-3 rounded-2xl border border-amber-200">
+                <div class="font-extrabold text-crimson-700"><span class="text-amber-600">Does</span> Kevin like snow?</div>
+                <p class="text-pine-900 mt-1">✅ <em>Yes, he does.</em> / ❌ <em>No, he doesn't.</em></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5B: Important Rules & Exceptions Box -->
+        <div class="bg-pine-900 text-snow rounded-3xl p-5 sm:p-6 border-2 border-gold-400 shadow-lg">
+          <h3 class="font-display font-bold text-xl text-gold-400 mb-3">⚠️ Kevin's 3 Super Grammar Rules &amp; Exceptions!</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+            <div class="bg-pine-950/70 p-4 rounded-2xl border border-pine-700">
+              <div class="font-extrabold text-gold-300 mb-1">1. The Thief Rule ("doesn't") 🦹</div>
+              <p><strong>doesn't</strong> steals the <strong>-s</strong> from <em>likes</em>!</p>
+              <p class="mt-2 text-emerald-300">✅ He <strong>doesn't like</strong> burglars.</p>
+              <p class="text-crimson-400 line-through">❌ He doesn't likes burglars.</p>
+            </div>
+            <div class="bg-pine-950/70 p-4 rounded-2xl border border-pine-700">
+              <div class="font-extrabold text-gold-300 mb-1">2. Like + Thing OR Action (-ing) 🏃</div>
+              <p>Use a noun OR <strong>verb + -ing</strong>:</p>
+              <p class="mt-2 text-emerald-300">✅ I like <strong>pizza</strong>. (thing)</p>
+              <p class="text-emerald-300">✅ I like <strong>eat<u>ing</u></strong> pizza. (action)</p>
+            </div>
+            <div class="bg-pine-950/70 p-4 rounded-2xl border border-pine-700">
+              <div class="font-extrabold text-gold-300 mb-1">3. Spelling Exceptions (-ing) ✏️</div>
+              <p>• Drop silent <strong>-e</strong>: mak<del>e</del> → <strong>making</strong> traps</p>
+              <p class="mt-1">• Double short vowel + consonant: sho<strong>p</strong> → <strong>shopping</strong>, ru<strong>n</strong> → <strong>running</strong></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5C: Controlled Practice -->
+        <div class="bg-white border-2 border-pine-900/15 rounded-3xl p-5 sm:p-6 shadow-sm">
+          <h3 class="text-xl font-bold text-pine-900 mb-1">🎯 Controlled Practice: Choose the Correct Grammar!</h3>
+          <p class="text-sm text-pine-700 mb-4">Click the right button to complete each sentence.</p>
+          <div id="grammar-controlled-list" class="space-y-3">
+            <!-- Generated by JS -->
+          </div>
+        </div>
+
+        <!-- 5D: Semi-Controlled Practice (Interactive Character Grid) -->
+        <div class="bg-amber-50 border-2 border-amber-300 rounded-3xl p-5 sm:p-6">
+          <h3 class="text-xl font-bold text-pine-900 mb-1">✍️ Semi-Controlled Practice: Kevin vs. The Wet Bandits!</h3>
+          <p class="text-sm text-pine-800 mb-4">Click 👍 or 👎 in the table, then read the full sentence out loud! (Watch out for <strong>likes / doesn't like</strong>!)</p>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse bg-white rounded-2xl overflow-hidden shadow-sm">
+              <thead>
+                <tr class="bg-pine-900 text-gold-300 text-sm">
+                  <th class="p-3">Character</th>
+                  <th class="p-3">Thing / Activity</th>
+                  <th class="p-3">Click 👍 or 👎</th>
+                  <th class="p-3">Your Full Sentence</th>
+                </tr>
+              </thead>
+              <tbody id="grammar-table-body" class="divide-y divide-pine-100 text-sm">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 5E: Freer Practice -->
+        <div class="bg-gradient-to-r from-pine-800 to-pine-900 text-white rounded-3xl p-5 sm:p-6 border-2 border-gold-400">
+          <h3 class="font-display font-bold text-xl text-gold-400 mb-2">🎤 Freer Practice: Christmas &amp; Home Alone Interview!</h3>
+          <p class="text-sm text-snow/90 mb-3">Ask your teacher (or partner) <strong>3 questions</strong> starting with <em>"Do you like...?"</em> and tell them <strong>3 things</strong> you like or don't like at Christmas!</p>
+          <div class="flex flex-wrap gap-2 text-xs font-bold">
+            <span class="bg-white/15 px-3 py-1.5 rounded-full">🎄 decorating the Christmas tree</span>
+            <span class="bg-white/15 px-3 py-1.5 rounded-full">❄️ playing in the snow</span>
+            <span class="bg-white/15 px-3 py-1.5 rounded-full">🎁 opening presents</span>
+            <span class="bg-white/15 px-3 py-1.5 rounded-full">🕷️ big spiders</span>
+            <span class="bg-white/15 px-3 py-1.5 rounded-full">🍕 eating cheese pizza</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== STAGE 6: MOVIE DISCUSSION PART 2 ==================== -->
+      <section id="stage-6" class="stage-section hidden pop-in space-y-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-pine-900/15 pb-4">
+          <div>
+            <span class="bg-crimson-600 text-white text-xs font-extrabold px-3 py-1 rounded-full uppercase">Stage 6 • 8 mins</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-pine-900 mt-1">🕷️ Movie Discussion — Part 2: The Battle &amp; Christmas!</h2>
+          </div>
+          <span class="text-3xl">🪣🔥🎄</span>
+        </div>
+
+        <!-- Best Moments Part 2 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="bg-white border-2 border-pine-800/20 rounded-3xl p-5 shadow-md flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="bg-crimson-100 text-crimson-700 font-extrabold text-xs px-3 py-1 rounded-full">Scene 4</span>
+                <span class="text-3xl">🪣🕷️</span>
+              </div>
+              <h4 class="font-display font-bold text-xl text-pine-900 mb-2">The Battle of the Traps!</h4>
+              <p class="text-sm text-pine-800 mb-4">Harry and Marv try to enter the house. They slip on ice, touch a hot doorknob, get hit by paint cans, and meet Buzz's tarantula!</p>
+            </div>
+            <div class="bg-crimson-50 border border-crimson-200 rounded-2xl p-3 text-xs sm:text-sm font-bold text-pine-900">
+              💬 Ask: Which trap is the funniest?
+            </div>
+          </div>
+
+          <div class="bg-white border-2 border-pine-800/20 rounded-3xl p-5 shadow-md flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="bg-amber-100 text-amber-800 font-extrabold text-xs px-3 py-1 rounded-full">Scene 5</span>
+                <span class="text-3xl">⛪👴🏼</span>
+              </div>
+              <h4 class="font-display font-bold text-xl text-pine-900 mb-2">Old Man Marley at Church</h4>
+              <p class="text-sm text-pine-800 mb-4">Kevin talks to his neighbor Marley. Marley isn't scary—he misses his son and granddaughter. They become good friends!</p>
+            </div>
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-xs sm:text-sm font-bold text-pine-900">
+              💬 Ask: Why is family important at Christmas?
+            </div>
+          </div>
+
+          <div class="bg-white border-2 border-pine-800/20 rounded-3xl p-5 shadow-md flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="bg-emerald-100 text-pine-800 font-extrabold text-xs px-3 py-1 rounded-full">Scene 6</span>
+                <span class="text-3xl">🎄🤗</span>
+              </div>
+              <h4 class="font-display font-bold text-xl text-pine-900 mb-2">Christmas Morning Reunion!</h4>
+              <p class="text-sm text-pine-800 mb-4">It snows on Christmas morning! Kevin's mom comes home and gives him a huge hug. Everyone is together again!</p>
+            </div>
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 text-xs sm:text-sm font-bold text-pine-900">
+              💬 Ask: What is your favorite part of the movie?
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Task: Rank the Traps! -->
+        <div class="bg-pine-900/5 border-2 border-pine-900/15 rounded-3xl p-5 sm:p-6">
+          <h3 class="text-xl font-bold text-pine-900 mb-1">⭐ Task: Rate Kevin's Traps (1 to 5 Stars!)</h3>
+          <p class="text-sm text-pine-700 mb-4">Click the stars to vote for the funniest trap, then tell your teacher why!</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="trap-rating-grid">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Roleplay Prompt -->
+        <div class="bg-amber-50 border-2 border-amber-400 rounded-3xl p-5 sm:p-6">
+          <h3 class="text-xl font-bold text-crimson-700 mb-2">🎭 Mini Roleplay: Act It Out!</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <div class="bg-white p-4 rounded-2xl border border-amber-200">
+              <div class="font-extrabold text-pine-900 mb-1">Roleplay A: Kevin vs. Burglars 🦹</div>
+              <p class="text-pine-800"><strong>Kevin:</strong> "Hey guys! Come upstairs! I have a surprise!"</p>
+              <p class="text-pine-800 mt-1"><strong>Burglar:</strong> "Ow! My head! I don't like paint cans!"</p>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-amber-200">
+              <div class="font-extrabold text-pine-900 mb-1">Roleplay B: Christmas Morning 🎄</div>
+              <p class="text-pine-800"><strong>Mom:</strong> "Kevin! Merry Christmas! I'm so happy to see you!"</p>
+              <p class="text-pine-800 mt-1"><strong>Kevin:</strong> "Merry Christmas, Mom! I cleaned the house!"</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== STAGE 7: WRAP-UP ==================== -->
+      <section id="stage-7" class="stage-section hidden pop-in space-y-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-pine-900/15 pb-4">
+          <div>
+            <span class="bg-crimson-600 text-white text-xs font-extrabold px-3 py-1 rounded-full uppercase">Stage 7 • 4 mins</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-pine-900 mt-1">🎄 Wrap-up: Kevin's Victory Celebration!</h2>
+          </div>
+          <span class="text-3xl">🏆🎉⭐</span>
+        </div>
+
+        <!-- 3-2-1 Reflection -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-emerald-50 border-2 border-emerald-400 rounded-3xl p-5">
+            <div class="text-3xl font-display font-bold text-emerald-700 mb-1">3️⃣ Words</div>
+            <p class="text-sm font-bold text-pine-900 mb-3">Say 3 new English words from today's lesson!</p>
+            <input type="text" placeholder="e.g. burglar, trap, attic..." class="w-full px-3 py-2 rounded-xl border border-emerald-300 text-sm bg-white" />
+          </div>
+
+          <div class="bg-crimson-50 border-2 border-crimson-400 rounded-3xl p-5">
+            <div class="text-3xl font-display font-bold text-crimson-700 mb-1">2️⃣ Sentences</div>
+            <p class="text-sm font-bold text-pine-900 mb-3">Say 1 thing Kevin <strong>likes</strong> and 1 thing he <strong>doesn't like</strong>!</p>
+            <input type="text" placeholder="e.g. Kevin likes pizza..." class="w-full px-3 py-2 rounded-xl border border-crimson-300 text-sm bg-white" />
+          </div>
+
+          <div class="bg-amber-50 border-2 border-amber-400 rounded-3xl p-5">
+            <div class="text-3xl font-display font-bold text-amber-700 mb-1">1️⃣ Favorite Moment</div>
+            <p class="text-sm font-bold text-pine-900 mb-3">What was your favorite part of Home Alone 1?</p>
+            <input type="text" placeholder="e.g. The tarantula trap!" class="w-full px-3 py-2 rounded-xl border border-amber-300 text-sm bg-white" />
+          </div>
+        </div>
+
+        <!-- Victory Certificate Card -->
+        <div class="bg-gradient-to-br from-pine-900 via-pine-800 to-crimson-800 text-white rounded-3xl p-6 sm:p-8 text-center border-4 border-gold-400 shadow-2xl">
+          <div class="text-5xl sm:text-6xl mb-3">🏆🎄😱</div>
+          <h3 class="font-display font-bold text-2xl sm:text-4xl text-gold-400 mb-2">
+            "Merry Christmas, Ya Filthy Animal!"
+          </h3>
+          <p class="text-base sm:text-lg text-snow/95 max-w-xl mx-auto mb-5">
+            Amazing job today! You defended the house, learned 8 new words, and mastered <strong>like / don't like</strong>!
+          </p>
+          <div class="inline-flex items-center gap-3 bg-pine-950/90 border-2 border-gold-400 px-6 py-3 rounded-2xl text-xl font-display font-bold text-gold-300 mb-4">
+            <span>Final Score:</span>
+            <span>⭐ <span id="final-star-score">0</span> Stars!</span>
+          </div>
+          <div>
+            <button onclick="celebrateVictory()" class="bg-gold-400 hover:bg-gold-300 text-pine-950 font-display font-bold text-lg px-6 py-3 rounded-2xl shadow-lg active:scale-95 transition">
+              🎉 Celebrate with Confetti!
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== STAGE 8: HOMEWORK ==================== -->
+      <section id="stage-8" class="stage-section hidden pop-in space-y-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-pine-900/15 pb-4">
+          <div>
+            <span class="bg-crimson-600 text-white text-xs font-extrabold px-3 py-1 rounded-full uppercase">Stage 8 • Take-Home Mission</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-pine-900 mt-1">🎁 Homework: Kevin's Secret Christmas Mission!</h2>
+          </div>
+          <button onclick="copyHomework()" class="bg-pine-900 hover:bg-pine-800 text-gold-300 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-2xl shadow flex items-center gap-2 active:scale-95 transition">
+            <span>📋</span>
+            <span>Copy Homework Text</span>
+          </button>
+        </div>
+
+        <div id="homework-content" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Task 1 -->
+          <div class="bg-white border-2 border-crimson-300 rounded-3xl p-5 shadow-md">
+            <div class="w-12 h-12 rounded-2xl bg-crimson-100 text-crimson-700 flex items-center justify-center text-2xl mb-3">🎨</div>
+            <h3 class="font-display font-bold text-xl text-pine-900 mb-2">Mission 1: Draw 3 Traps!</h3>
+            <p class="text-sm text-pine-800 leading-relaxed">
+              Draw a map of your house and draw <strong>3 funny traps</strong> for Harry and Marv. Label them with our new words: <em>trap, paint can, attic, stairs, Christmas tree</em>.
+            </p>
+          </div>
+
+          <!-- Task 2 -->
+          <div class="bg-white border-2 border-emerald-300 rounded-3xl p-5 shadow-md">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-pine-800 flex items-center justify-center text-2xl mb-3">✍️</div>
+            <h3 class="font-display font-bold text-xl text-pine-900 mb-2">Mission 2: Family Christmas Chart</h3>
+            <p class="text-sm text-pine-800 leading-relaxed">
+              Write <strong>5 sentences</strong> using <em>like / likes / don't like / doesn't like</em> about your family.<br />
+              <em class="text-pine-700 block mt-2">Example: "My mom likes Christmas trees. My brother doesn't like spiders."</em>
+            </p>
+          </div>
+
+          <!-- Task 3 -->
+          <div class="bg-white border-2 border-amber-300 rounded-3xl p-5 shadow-md">
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-2xl mb-3">🎬</div>
+            <h3 class="font-display font-bold text-xl text-pine-900 mb-2">Mission 3: Movie Ear Detective</h3>
+            <p class="text-sm text-pine-800 leading-relaxed">
+              Watch your favorite 2-minute scene from <strong>Home Alone 1</strong> in English! Write down <strong>3 English words</strong> you hear in the movie.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Previous / Next Navigation Bar -->
+      <div class="mt-8 pt-5 border-t-2 border-pine-900/10 flex items-center justify-between">
+        <button id="prev-stage-btn" onclick="changeStage(-1)" class="bg-pine-900/10 hover:bg-pine-900/20 text-pine-900 font-bold px-5 py-2.5 rounded-2xl transition disabled:opacity-30">
+          ← Previous Stage
+        </button>
+        <span id="stage-indicator" class="text-xs sm:text-sm font-extrabold text-pine-800">Stage 1 of 8</span>
+        <button id="next-stage-btn" onclick="changeStage(1)" class="bg-crimson-600 hover:bg-crimson-700 text-white font-bold px-5 py-2.5 rounded-2xl shadow transition disabled:opacity-30">
+          Next Stage →
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // ==================== STATE & DATA ====================
+    let currentStage = 1;
+    let stars = 0;
+    let selectedWordBankItem = null;
+
+    const ornamentQuestions = {
+      1: "❄️ Do you like snow? What do you do in winter?",
+      2: "🍕 What is your favorite food to eat at a party?",
+      3: "🎄 What color is your Christmas tree at home?",
+      4: "🎁 What present do you want for Christmas?"
+    };
+
+    const vocabList = [
+      { word: "burglar", emoji: "🦹", def: "A bad person who steals things from a house.", ex: "Two burglars want to enter Kevin's house." },
+      { word: "trap", emoji: "🪤", def: "A clever trick to catch someone.", ex: "Kevin makes a funny trap on the stairs." },
+      { word: "scream", emoji: "😱", def: "To shout very loudly when scared.", ex: "Marv screams when he sees the spider!" },
+      { word: "alone", emoji: "🏠", def: "With no other people; by yourself.", ex: "Kevin is home alone for Christmas." },
+      { word: "attic", emoji: "🪜", def: "The room at the very top of a house.", ex: "Kevin sleeps in the attic on the third floor." },
+      { word: "pizza", emoji: "🍕", def: "Round bread with cheese and tomato sauce.", ex: "Kevin loves hot cheese pizza!" },
+      { word: "paint can", emoji: "🪣", def: "A metal bucket full of paint.", ex: "A heavy paint can hits the burglars!" },
+      { word: "Christmas tree", emoji: "🎄", def: "A green tree with lights and ornaments.", ex: "There are presents under the Christmas tree." }
+    ];
+
+    const controlledVocabQuestions = [
+      { id: 0, before: "1. Kevin is", after: "because his family is on an airplane to Paris.", answer: "alone" },
+      { id: 1, before: "2. Harry and Marv are two silly", after: "who want to take toys and money.", answer: "burglars" },
+      { id: 2, before: "3. Kevin puts a heavy", after: "on a rope to stop the bad guys.", answer: "paint can" },
+      { id: 3, before: "4. When a big spider sits on Marv's face, he starts to", after: "!", answer: "scream" },
+      { id: 4, before: "5. There are colorful lights and presents under the", after: ".", answer: "Christmas tree" }
+    ];
+
+    const trapIdeas = [
+      "💡 Kitchen Trap: Put slippery ice and marbles by the fridge, and drop a bucket of feathers from the ceiling!",
+      "💡 Staircase Trap: Put sticky glue on the stairs and hang a giant cheese pizza box at the top!",
+      "💡 Attic Trap: Hide a loud toy robot in the attic that makes the burglar scream!",
+      "💡 Christmas Tree Trap: Put fake presents under the Christmas tree that pop out confetti!"
+    ];
+
+    const pt1TrueFalse = [
+      { q: "1. Kevin's family flies to London for Christmas.", ans: false, explain: "False! They fly to Paris, France." },
+      { q: "2. Kevin eats a giant bowl of ice cream and watches a movie.", ans: true, explain: "True! No rules when you are home alone!" },
+      { q: "3. Kevin orders a pepperoni pizza.", ans: false, explain: "False! He orders a plain cheese pizza!" },
+      { q: "4. Kevin sleeps in the attic the night before the trip.", ans: true, explain: "True! That's why his family forgets him." }
+    ];
+
+    const grammarControlledItems = [
+      { q: "1. Kevin ______ cheese pizza very much.", options: ["like", "likes"], correct: "likes" },
+      { q: "2. Harry and Marv ______ Kevin's painful traps!", options: ["don't like", "doesn't like"], correct: "don't like" },
+      { q: "3. Marv ______ big hairy spiders on his face!", options: ["don't like", "doesn't like"], correct: "doesn't like" },
+      { q: "4. ______ you like watching Home Alone at Christmas?", options: ["Do", "Does"], correct: "Do" },
+      { q: "5. Kevin likes ______ on his parents' big bed.", options: ["jump", "jumping"], correct: "jumping" }
+    ];
+
+    const grammarTableRows = [
+      { char: "Kevin 👦🏼", item: "eating ice cream 🍨", status: null },
+      { char: "Marv 🦹", item: "tarantulas 🕷️", status: null },
+      { char: "Harry 🦹‍♂️", item: "hot doorknobs 🔥", status: null },
+      { char: "Kevin's Mom 👩🏼", item: "Christmas with family 🎄", status: null }
+    ];
+
+    const trapRatingsData = [
+      { id: "paint", title: "Flying Paint Cans 🪣", desc: "Swing down the stairs right into Harry and Marv!", rating: 0 },
+      { id: "spider", title: "Buzz's Tarantula 🕷️", desc: "Walks right onto Marv's face! AAAAAHHH!", rating: 0 },
+      { id: "ice", title: "Icy Front Stairs 🧊", desc: "Super slippery water frozen into ice!", rating: 0 },
+      { id: "doorknob", title: "Red-Hot Doorknob 🔥", desc: "Heated up with a BBQ starter!", rating: 0 }
+    ];
+
+    const teacherNotesByStage = {
+      1: `
+        <h3 class="font-bold text-gold-300 text-lg">Stage 1: Warm-up (5 mins)</h3>
+        <p><strong>Goal:</strong> Lower affective filter, establish Christmas atmosphere, and activate basic speaking.</p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li>Have the student click a mood card and repeat the full sentence.</li>
+          <li>Let the student pick 2–4 mystery ornaments. Model full A1 answers (e.g., <em>"Yes, I do! I like making a snowman."</em>).</li>
+        </ul>`,
+      2: `
+        <h3 class="font-bold text-gold-300 text-lg">Stage 2: Lead-in (5 mins)</h3>
+        <p><strong>Goal:</strong> Introduce the plot of <em>Home Alone 1</em> and spark curiosity.</p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li>Ask if the student has seen <em>Home Alone</em>. Elicit Kevin's name and age (8).</li>
+          <li>Click the 4 prediction cards and ask: <em>"Would your mom let you do this?"</em></li>
+        </ul>`,
+      3: `
+        <h3 class="font-bold text-gold-300 text-lg">Stage 3: Vocabulary in Context (12 mins)</h3>
+        <p><strong>Goal:</strong> Present 8 target words in a meaningful story, drill pronunciation, and scaffold from controlled to freer use.</p>
+        <p class="bg-pine-900 p-3 rounded-xl border border-gold-400/40"><strong>Answer Key (Step 2):</strong><br/>1. alone • 2. burglars • 3. paint can • 4. scream • 5. Christmas tree</p>`,
+      4: `
+        <h3 class="font-bold text-gold-300 text-lg">Stage 4: Movie Discussion Part 1 (8 mins)</h3>
+        <p><strong>Goal:</strong> Discuss the first half of the film using simple present sentences.</p>
+        <p class="bg-pine-900 p-3 rounded-xl border border-gold-400/40"><strong>True/False Key:</strong><br/>1. False (Paris) • 2. True • 3. False (Cheese pizza) • 4. True</p>`,
+      5: `
+        <h3 class="font-bold text-gold-300 text-lg">Stage 5: Grammar — like / don't like (12 mins)</h3>
+        <p><strong>Goal:</strong> Clarify 3rd-person singular <em>-s</em> (<em>likes / doesn't like</em>) and verb+<em>-ing</em> spelling rules.</p>
+        <p class="bg-pine-900 p-3 rounded-xl border border-gold-400/40"><strong>Controlled Quiz Key:</strong><br/>1. likes • 2. don't like • 3. doesn't like • 4. Do • 5. jumping</p>`,
+      6: `
+        <h3 class="font-bold text-gold-300 text-lg">Stage 6: Movie Discussion Part 2 (8 mins)</h3>
+        <p><strong>Goal:</strong> Discuss the climax (the traps) and the heartwarming Christmas ending.</p>
+        <p>Encourage the student to use target vocabulary and <em>like / doesn't like</em> while rating the traps.</p>`,
+      7: `
+        <h3 class="font-bold text-gold-300 text-lg">Stage 7: Wrap-up (4 mins)</h3>
+        <p><strong>Goal:</strong> Consolidate learning with the 3-2-1 exit ticket and celebrate the student's star score!</p>`,
+      8: `
+        <h3 class="font-bold text-gold-300 text-lg">Stage 8: Homework</h3>
+        <p>Click <strong>"Copy Homework Text"</strong> to paste the assignment directly into Zoom chat or parent messaging.</p>`
+    };
+
+    // ==================== INITIALIZATION ====================
+    window.onload = function () {
+      createSnowflakes();
+      renderVocabCards();
+      renderControlledVocab();
+      renderPt1TrueFalse();
+      renderGrammarControlled();
+      renderGrammarTable();
+      renderTrapRatings();
+      goToStage(1);
+    };
+
+    // ==================== SNOW & EFFECTS ====================
+    function createSnowflakes() {
+      const container = document.getElementById("snow-layer");
+      const flakes = ["❄", "❅", "❆", "•"];
+      for (let i = 0; i < 28; i++) {
+        const span = document.createElement("span");
+        span.className = "snowflake";
+        span.textContent = flakes[i % flakes.length];
+        span.style.left = Math.random() * 100 + "vw";
+        span.style.fontSize = (Math.random() * 14 + 10) + "px";
+        span.style.animationDuration = (Math.random() * 8 + 7) + "s";
+        span.style.animationDelay = (Math.random() * 6) + "s";
+        container.appendChild(span);
+      }
+    }
+
+    function spawnConfetti() {
+      const colors = ["#c81d25", "#facc15", "#10b981", "#38bdf8", "#ffffff"];
+      for (let i = 0; i < 28; i++) {
+        const el = document.createElement("div");
+        el.className = "confetti-piece rounded-sm";
+        el.style.backgroundColor = colors[i % colors.length];
+        el.style.left = (20 + Math.random() * 60) + "vw";
+        el.style.top = (25 + Math.random() * 30) + "vh";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1450);
+      }
+    }
+
+    function showToast(msg, icon = "🎄") {
+      const box = document.getElementById("toast-box");
+      document.getElementById("toast-msg").textContent = msg;
+      document.getElementById("toast-icon").textContent = icon;
+      box.classList.remove("hidden");
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        box.classList.add("hidden");
+      }, 3200);
+    }
+
+    function addStar(amount = 1, reason = "Great job! +1 Star!") {
+      stars += amount;
+      document.getElementById("star-score").textContent = stars;
+      const finalEl = document.getElementById("final-star-score");
+      if (finalEl) finalEl.textContent = stars;
+      showToast(reason, "⭐");
+    }
+
+    function speakText(text) {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = "en-US";
+        utterance.rate = 0.92;
+        window.speechSynthesis.speak(utterance);
+      } else {
+        showToast("Pronunciation: " + text, "🔊");
+      }
+    }
+
+    // ==================== NAVIGATION & DRAWER ====================
+    function goToStage(stageNum) {
+      currentStage = stageNum;
+      document.querySelectorAll(".stage-section").forEach((sec) => sec.classList.add("hidden"));
+      const activeSec = document.getElementById("stage-" + stageNum);
+      if (activeSec) activeSec.classList.remove("hidden");
+
+      // Update Tab Styling
+      for (let i = 1; i <= 8; i++) {
+        const btn = document.getElementById("nav-btn-" + i);
+        if (i === stageNum) {
+          btn.className = "stage-tab p-2.5 rounded-2xl border-2 border-gold-400 bg-crimson-600 text-white text-left transition flex flex-col justify-between shadow-lg scale-[1.03]";
+        } else {
+          btn.className = "stage-tab p-2.5 rounded-2xl border-2 border-pine-700 bg-pine-900/90 hover:bg-pine-800 text-snow/85 text-left transition flex flex-col justify-between shadow-md";
+        }
+      }
+
+      document.getElementById("stage-indicator").textContent = `Stage ${stageNum} of 8`;
+      document.getElementById("prev-stage-btn").disabled = stageNum === 1;
+      document.getElementById("next-stage-btn").disabled = stageNum === 8;
+      document.getElementById("teacher-notes-content").innerHTML = teacherNotesByStage[stageNum] || "";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function changeStage(delta) {
+      const next = currentStage + delta;
+      if (next >= 1 && next <= 8) goToStage(next);
+    }
+
+    function toggleTeacherDrawer() {
+      const drawer = document.getElementById("teacher-drawer");
+      drawer.classList.toggle("hidden");
+    }
+
+    // ==================== STAGE 1 LOGIC ====================
+    function selectMood(btn, text) {
+      document.querySelectorAll(".mood-btn").forEach((b) => {
+        b.classList.remove("ring-4", "ring-gold-400", "bg-gold-300/30");
+      });
+      btn.classList.add("ring-4", "ring-gold-400", "bg-gold-300/30");
+      const box = document.getElementById("mood-response");
+      box.classList.remove("hidden");
+      document.getElementById("mood-response-text").textContent = "Awesome! Today I feel " + text;
+      addStar(1, "Mood checked! +1 Star!");
+    }
+
+    function revealOrnament(num) {
+      const textEl = document.getElementById("ornament-text-" + num);
+      if (!textEl.dataset.opened) {
+        textEl.textContent = ornamentQuestions[num];
+        textEl.dataset.opened = "true";
+        addStar(1, "Ornament opened! +1 Star!");
+      }
+    }
+
+    // ==================== STAGE 2 LOGIC ====================
+    function flipLeadCard(card) {
+      const secret = card.querySelector(".lead-secret");
+      const hint = card.querySelector(".lead-hint");
+      if (secret.classList.contains("hidden")) {
+        secret.classList.remove("hidden");
+        hint.classList.add("hidden");
+        addStar(1, "Idea unlocked! +1 Star!");
+      }
+    }
+
+    // ==================== STAGE 3 LOGIC ====================
+    function renderVocabCards() {
+      const grid = document.getElementById("vocab-cards-grid");
+      grid.innerHTML = vocabList.map((v) => `
+        <div onclick="inspectVocab('${v.word}')" class="cursor-pointer bg-white hover:bg-gold-300/20 border-2 border-amber-200 hover:border-crimson-600 rounded-2xl p-3 text-center shadow-sm transition">
+          <div class="text-3xl mb-1">${v.emoji}</div>
+          <div class="font-display font-bold text-base text-pine-900">${v.word} 🔊</div>
+          <p class="text-[11px] text-pine-700 mt-1 leading-snug">${v.def}</p>
+        </div>
+      `).join("");
+    }
+
+    function inspectVocab(word) {
+      const found = vocabList.find((v) => v.word.toLowerCase() === word.toLowerCase());
+      speakText(word);
+      if (found) {
+        showToast(`${found.emoji} ${found.word.toUpperCase()}: "${found.ex}"`, "🔊");
+      }
+    }
+
+    function renderControlledVocab() {
+      const bank = document.getElementById("vocab-word-bank");
+      const words = ["Christmas tree", "alone", "scream", "burglars", "paint can"];
+      bank.innerHTML = words.map((w) => `
+        <button onclick="selectBankWord(this, '${w}')" class="bank-word-btn bg-white hover:bg-gold-300 border-2 border-pine-800/30 text-pine-950 font-bold text-sm px-3.5 py-1.5 rounded-xl shadow-sm transition">
+          ${w}
+        </button>
+      `).join("");
+
+      const list = document.getElementById("vocab-controlled-list");
+      list.innerHTML = controlledVocabQuestions.map((item) => `
+        <div class="p-3.5 rounded-2xl bg-pine-900/5 border border-pine-900/10 flex flex-wrap items-center gap-2 text-sm sm:text-base font-semibold">
+          <span>${item.before}</span>
+          <button onclick="fillBlank(${item.id}, this)" data-answered="false" class="min-w-[120px] px-3 py-1 rounded-xl border-2 border-dashed border-crimson-600 bg-white text-crimson-700 font-bold hover:bg-crimson-50 transition">
+            [ click word ]
+          </button>
+          <span>${item.after}</span>
+        </div>
+      `).join("");
+    }
+
+    function selectBankWord(btn, word) {
+      selectedWordBankItem = word;
+      document.querySelectorAll(".bank-word-btn").forEach((b) => b.classList.remove("bg-gold-400", "border-crimson-600"));
+      btn.classList.add("bg-gold-400", "border-crimson-600");
+    }
+
+    function fillBlank(qId, blankBtn) {
+      if (blankBtn.dataset.answered === "true") return;
+      if (!selectedWordBankItem) {
+        showToast("First click a word in the Word Bank above!", "👆");
+        return;
+      }
+      const q = controlledVocabQuestions[qId];
+      if (selectedWordBankItem.toLowerCase() === q.answer.toLowerCase()) {
+        blankBtn.textContent = q.answer + " ✅";
+        blankBtn.className = "px-3 py-1 rounded-xl border-2 border-emerald-600 bg-emerald-100 text-emerald-900 font-extrabold";
+        blankBtn.dataset.answered = "true";
+        spawnConfetti();
+        addStar(1, "Correct! +1 Star!");
+      } else {
+        blankBtn.textContent = selectedWordBankItem + " ❌";
+        blankBtn.className = "px-3 py-1 rounded-xl border-2 border-crimson-600 bg-crimson-100 text-crimson-800 font-bold";
+        showToast("Oops! Try another word for that sentence!", "🤔");
+      }
+    }
+
+    let trapIdeaIdx = 0;
+    function rollTrapIdea() {
+      trapIdeaIdx = (trapIdeaIdx + 1) % trapIdeas.length;
+      document.getElementById("trap-idea-box").textContent = trapIdeas[trapIdeaIdx];
+      addStar(1, "New Trap Idea! +1 Star!");
+    }
+
+    // ==================== STAGE 4 LOGIC ====================
+    function renderPt1TrueFalse() {
+      const container = document.getElementById("pt1-tf-list");
+      container.innerHTML = pt1TrueFalse.map((item, idx) => `
+        <div class="bg-white p-4 rounded-2xl border border-pine-800/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <p class="font-bold text-pine-950 text-sm sm:text-base">${item.q}</p>
+            <p id="tf-feedback-${idx}" class="hidden text-xs sm:text-sm font-bold mt-1"></p>
+          </div>
+          <div class="flex gap-2 shrink-0">
+            <button onclick="checkTF(${idx}, true)" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl shadow">True</button>
+            <button onclick="checkTF(${idx}, false)" class="bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl shadow">False</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function checkTF(idx, guess) {
+      const item = pt1TrueFalse[idx];
+      const fb = document.getElementById("tf-feedback-" + idx);
+      fb.classList.remove("hidden");
+      if (guess === item.ans) {
+        fb.textContent = "✅ " + item.explain;
+        fb.className = "text-xs sm:text-sm font-extrabold mt-1 text-emerald-700";
+        if (!fb.dataset.scored) {
+          fb.dataset.scored = "true";
+          addStar(1, "Great detective work! +1 Star!");
+        }
+      } else {
+        fb.textContent = "❌ Not quite! Try the other button.";
+        fb.className = "text-xs sm:text-sm font-extrabold mt-1 text-crimson-600";
+      }
+    }
+
+    function toggleChecklist(btn) {
+      btn.classList.toggle("bg-gold-300/40");
+      btn.classList.toggle("border-crimson-600");
+    }
+
+    // ==================== STAGE 5 LOGIC ====================
+    function renderGrammarControlled() {
+      const list = document.getElementById("grammar-controlled-list");
+      list.innerHTML = grammarControlledItems.map((item, idx) => `
+        <div class="p-3.5 rounded-2xl bg-pine-900/5 border border-pine-900/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <span class="font-bold text-pine-950 text-sm sm:text-base">${item.q}</span>
+          <div class="flex gap-2 shrink-0" id="gram-opts-${idx}">
+            ${item.options.map((opt) => `
+              <button onclick="checkGrammarChoice(${idx}, '${opt.replace("'", "\\'")}', this)" class="bg-white hover:bg-gold-300 border-2 border-pine-800/30 text-pine-950 font-bold text-sm px-4 py-1.5 rounded-xl shadow-sm transition">
+                ${opt}
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function checkGrammarChoice(idx, chosen, btn) {
+      const item = grammarControlledItems[idx];
+      const parent = document.getElementById("gram-opts-" + idx);
+      if (chosen === item.correct) {
+        btn.className = "bg-emerald-600 text-white border-2 border-emerald-700 font-extrabold text-sm px-4 py-1.5 rounded-xl shadow";
+        btn.textContent = chosen + " ✅";
+        if (!parent.dataset.solved) {
+          parent.dataset.solved = "true";
+          spawnConfetti();
+          addStar(1, "Grammar Master! +1 Star!");
+        }
+      } else {
+        btn.className = "bg-crimson-100 text-crimson-700 border-2 border-crimson-500 font-bold text-sm px-4 py-1.5 rounded-xl";
+        showToast("Remember: He/She/It uses likes / doesn't like!", "💡");
+      }
+    }
+
+    function renderGrammarTable() {
+      const tbody = document.getElementById("grammar-table-body");
+      tbody.innerHTML = grammarTableRows.map((row, idx) => `
+        <tr>
+          <td class="p-3 font-extrabold text-pine-900">${row.char}</td>
+          <td class="p-3 font-semibold text-pine-800">${row.item}</td>
+          <td class="p-3">
+            <div class="flex gap-2">
+              <button onclick="setTableReaction(${idx}, true)" class="px-3 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-lg transition">👍</button>
+              <button onclick="setTableReaction(${idx}, false)" class="px-3 py-1.5 rounded-xl bg-crimson-100 hover:bg-crimson-200 text-lg transition">👎</button>
+            </div>
+          </td>
+          <td id="table-sentence-${idx}" class="p-3 font-bold text-pine-700 italic">Click 👍 or 👎...</td>
+        </tr>
+      `).join("");
+    }
+
+    function setTableReaction(idx, isLike) {
+      const row = grammarTableRows[idx];
+      const cleanName = row.char.replace(/[^\w\s']/g, "").trim();
+      const verb = isLike ? "likes" : "doesn't like";
+      const cell = document.getElementById("table-sentence-" + idx);
+      cell.innerHTML = `<span class="${isLike ? 'text-emerald-700' : 'text-crimson-700'} not-italic font-extrabold">${cleanName} ${verb} ${row.item}.</span>`;
+      if (!cell.dataset.scored) {
+        cell.dataset.scored = "true";
+        addStar(1, "Sentence built! +1 Star!");
+      }
+    }
+
+    // ==================== STAGE 6 LOGIC ====================
+    function renderTrapRatings() {
+      const grid = document.getElementById("trap-rating-grid");
+      grid.innerHTML = trapRatingsData.map((t, idx) => `
+        <div class="bg-white p-4 rounded-2xl border border-pine-800/20 shadow-sm flex flex-col justify-between">
+          <div>
+            <h4 class="font-display font-bold text-lg text-pine-900">${t.title}</h4>
+            <p class="text-xs text-pine-700 mt-1 mb-3">${t.desc}</p>
+          </div>
+          <div class="flex items-center gap-1.5" id="stars-row-${idx}">
+            ${[1, 2, 3, 4, 5].map((num) => `
+              <button onclick="rateTrap(${idx}, ${num})" class="text-2xl transition transform hover:scale-125 opacity-35" data-star="${num}">⭐</button>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function rateTrap(trapIdx, score) {
+      const row = document.getElementById("stars-row-" + trapIdx);
+      row.querySelectorAll("button").forEach((btn) => {
+        const val = Number(btn.dataset.star);
+        btn.style.opacity = val <= score ? "1" : "0.3";
+      });
+      if (!row.dataset.voted) {
+        row.dataset.voted = "true";
+        addStar(1, `Rated ${score}/5 stars! +1 Star!`);
+      }
+    }
+
+    // ==================== STAGE 7 & 8 LOGIC ====================
+    function celebrateVictory() {
+      spawnConfetti();
+      speakText("Merry Christmas! Great job today!");
+      showToast("Congratulations! You completed the Home Alone lesson!", "🏆");
+    }
+
+    function copyHomework() {
+      const hwText = `🎄 HOME ALONE 1 — ENGLISH HOMEWORK (A1–A1+) 🎄
+1. Draw 3 Traps: Draw a map of your house with 3 funny traps for Harry and Marv. Label them using: trap, paint can, attic, stairs, Christmas tree.
+2. Family Christmas Chart: Write 5 sentences using like / likes / don't like / doesn't like (e.g., "My mom likes Christmas trees. My brother doesn't like spiders.").
+3. Movie Ear Detective: Watch a 2-minute clip of Home Alone 1 in English and write down 3 English words you hear!`;
+
+      const tempInput = document.createElement("textarea");
+      tempInput.value = hwText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempInput);
+      showToast("Homework copied to clipboard!", "📋");
+    }
+  </script>
+</body>
+</html>
